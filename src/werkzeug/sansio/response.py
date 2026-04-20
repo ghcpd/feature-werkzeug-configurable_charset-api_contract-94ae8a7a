@@ -96,10 +96,11 @@ class Response:
     default_mimetype: str | None = "text/plain"
 
     #: the default charset used when building the content type from a
-    #: mimetype. Uses the official IANA charset name form.
+    #: mimetype. Uses the historical lowercase form for compatibility
+    #: with existing response header comparisons.
     #:
     #: .. versionadded:: 3.2
-    default_charset: str = "UTF-8"
+    default_charset: str = "utf-8"
 
     #: Warn if a cookie header exceeds this size. The default, 4093, should be
     #: safely `supported by most browsers <cookie_>`_. A cookie larger than
