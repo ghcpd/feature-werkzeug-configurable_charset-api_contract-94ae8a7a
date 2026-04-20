@@ -3,6 +3,9 @@
 Version 3.2.0
 -------------
 
+-   Restore lowercase ``utf-8`` as the default response charset so generated
+    ``Content-Type`` headers keep their historical casing, while
+    ``Response.default_charset`` remains configurable.
 -   Drop support for Python 3.9. :pr:`3098`
 -   Remove previous deprecated code: :pr:`3099`
 
