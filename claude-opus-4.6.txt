@@ -1,0 +1,592 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `21cb48f6-1d75-4232-a489-9a28cffd261e`  
+> - **Started:** 4/20/2026, 7:44:51 AM  
+> - **Duration:** 1m 6s  
+> - **Exported:** 4/20/2026, 7:45:57 AM  
+
+---
+
+<sub>⏱️ 2s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_098e7c06.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_098e7c06.txt.**
+
+/tmp/prompt_098e7c06.txt
+
+<details>
+<summary>66 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/werkzeug
+7. - Local repo: /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo  (read & edit files here)
+8. - Docker container: bugbash-8a55b2c5  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Content-Type charset suddenly uppercase after upgrading werkzeug
+12. 
+13. Hi,
+14. 
+15. I recently upgraded werkzeug to the latest version and my integration tests started failing. The issue is that the `charset` in the `Content-Type` response header changed from lowercase `utf-8` to uppercase `UTF-8`.
+16. 
+17. Before upgrading:
+18. ```
+19. Content-Type: text/html; charset=utf-8
+20. ```
+21. 
+22. After upgrading:
+23. ```
+24. Content-Type: text/html; charset=UTF-8
+25. ```
+26. 
+27. I have a downstream service that does string matching on response headers and it's now breaking because it expects the lowercase version. I know technically charsets are supposed to be case-insensitive in HTTP, but this is a breaking change for anyone doing exact comparisons on the Content-Type header.
+28. 
+29. This affects every single response my app sends — not just HTML, but also plain text and JSON responses. I create Response objects with `mimetype='text/html'` or `mimetype='application/json'` and the Content-Type header that gets generated always has the uppercase `UTF-8` now.
+30. 
+31. I'm not sure what changed — maybe a dependency update or some kind of standards compliance fix? I didn't change any of my own code, just bumped the werkzeug version.
+32. 
+33. Environment:
+34. - Python 3.12
+35. - werkzeug latest from pip
+36. - Ubuntu 22.04
+37. 
+38. This is blocking our deployment because our API gateway validates Content-Type headers with exact string matching. Would it be possible to revert this change or at least make it configurable?
+39. 
+40. ## Setup (if needed)
+41. ```bash
+42. docker exec bugbash-8a55b2c5 bash -c "cd /repo && pip install -e '.[dev]'"
+43. ```
+44. 
+45. ## Testing
+46. Files are bind-mounted — edits in /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo are immediately visible
+47. in the container. No sync step is needed.
+48. ```bash
+49. docker exec bugbash-8a55b2c5 bash -c "cd /repo && python3 -m pytest tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs"
+50. ```
+51. 
+52. ## Workflow
+53. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo.
+54.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+55. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+56. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo.
+57. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+58.    docker exec bugbash-8a55b2c5 bash -c "cd /repo && python3 -m pytest tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs"
+59. 5. **Iterate** until all tests pass.
+60. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo && git diff` to output the final patch.
+61. 
+62. IMPORTANT:
+63. - Only modify files necessary to fix the bug.
+64. - Do NOT refactor or change unrelated code.
+65. - Ensure ALL existing tests still pass.
+66.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src.**
+
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src
+
+```
+werkzeug
+```
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug.**
+
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug
+
+<details>
+<summary>22 lines</summary>
+
+```
+__init__.py
+_internal.py
+_reloader.py
+datastructures
+debug
+exceptions.py
+formparser.py
+http.py
+local.py
+middleware
+py.typed
+routing
+sansio
+security.py
+serving.py
+test.py
+testapp.py
+urls.py
+user_agent.py
+utils.py
+wrappers
+wsgi.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/wrappers.**
+
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/wrappers
+
+```
+__init__.py
+request.py
+response.py
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug**
+
+"charset" in *.py (/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug)
+
+<details>
+<summary>16 matches</summary>
+
+```
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/utils.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/test.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/middleware/shared_data.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/routing/map.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/http.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/wsgi.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/formparser.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/request.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/urls.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/exceptions.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/datastructures/file_storage.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/datastructures/accept.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/wrappers/request.py
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/wrappers/response.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py.**
+
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py
+
+```
+File too large to read at once (28.8 KB). Consider using the grep tool to search within the file, or view with view_range to read specific sections.
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py**
+
+"charset" (/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py)
+
+<details>
+<summary>11 matches</summary>
+
+```
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:79:    :param mimetype: The mime type (content type without charset or
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:81:        ``text/`` (or matches some other special cases), the charset
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:87:        The ``charset`` attribute was removed.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:98:    #: the default charset used when building the content type from a
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:99:    #: mimetype. Uses the official IANA charset name form.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:102:    default_charset: str = "UTF-8"
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:137:                mimetype = get_content_type(mimetype, self.default_charset)
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:305:        """The mimetype (content type without charset etc.)"""
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:315:        self.headers["Content-Type"] = get_content_type(value, self.default_charset)
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:320:        content type is ``text/html; charset=utf-8`` the params would be
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py:321:        ``{'charset': 'utf-8'}``.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py**
+
+"charset" (/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py)
+
+<details>
+<summary>26 matches</summary>
+
+```
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:287:        dump_options_header("text/html", {"charset": "UTF-8"})
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:288:        'text/html; charset=UTF-8'
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:462:    This handles charsets for values as described in
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:464:    and ISO-8859-1 charsets are accepted, otherwise the value remains quoted.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:479:        Added support for ``key*=charset''value`` encoded items.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:502:            # key*=charset''value becomes key=value, where value is percent encoded
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:505:            match = _charset_value_re.match(value)
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:508:                # If there is a charset marker in the value, split it off.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:528:_charset_value_re = re.compile(
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:530:    ([\w!#$%&*+\-.^`|~]*)'  # charset part, could be empty
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:546:        parse_options_header("text/html; charset=UTF-8")
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:547:        ('text/html', {'charset': 'UTF-8'})
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:558:    This handles continuations and charsets as described in
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:560:    strictly as the RFC. Only ASCII, UTF-8, and ISO-8859-1 charsets are accepted,
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:570:    documents must declare ``<meta charset=UTF-8>``, otherwise browsers may replace with
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:581:        Only ASCII, UTF-8, and ISO-8859-1 are accepted for charset values.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:648:    # For each collected part, process optional charset and continuation,
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:652:            # key*=charset''value becomes key=value, where value is percent encoded
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:654:            match = _charset_value_re.match(pv)
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:657:                # If there is a valid charset marker in the value, split it off.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:662:            # No charset marker, or marker with empty charset value.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:670:                # Continuation parts don't require their own charset marker. This is
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:672:                # changing the charset during a continuation. But this implementation is
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:1324:        Passing bytes, and the ``charset`` and ``errors`` parameters, were removed.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:1394:    :param charset: the encoding for string values.
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py:1411:        Passing bytes, and the ``charset`` parameter, were removed.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### 💬 Copilot
+
+Now let me look at the key areas: the `default_charset` definition and the `get_content_type` function.
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py.**
+
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py (lines 90-145)
+
+<details>
+<summary>56 lines</summary>
+
+```
+90.     """
+91. 
+92.     #: the default status if none is provided.
+93.     default_status = 200
+94. 
+95.     #: the default mimetype if none is provided.
+96.     default_mimetype: str | None = "text/plain"
+97. 
+98.     #: the default charset used when building the content type from a
+99.     #: mimetype. Uses the official IANA charset name form.
+100.     #:
+101.     #: .. versionadded:: 3.2
+102.     default_charset: str = "UTF-8"
+103. 
+104.     #: Warn if a cookie header exceeds this size. The default, 4093, should be
+105.     #: safely `supported by most browsers <cookie_>`_. A cookie larger than
+106.     #: this size will still be sent, but it may be ignored or handled
+107.     #: incorrectly by some browsers. Set to 0 to disable this check.
+108.     #:
+109.     #: .. versionadded:: 0.13
+110.     #:
+111.     #: .. _`cookie`: http://browsercookielimits.squawky.net/
+112.     max_cookie_size = 4093
+113. 
+114.     # A :class:`Headers` object representing the response headers.
+115.     headers: Headers
+116. 
+117.     def __init__(
+118.         self,
+119.         status: int | str | HTTPStatus | None = None,
+120.         headers: t.Mapping[str, str | t.Iterable[str]]
+121.         | t.Iterable[tuple[str, str]]
+122.         | None = None,
+123.         mimetype: str | None = None,
+124.         content_type: str | None = None,
+125.     ) -> None:
+126.         if isinstance(headers, Headers):
+127.             self.headers = headers
+128.         elif not headers:
+129.             self.headers = Headers()
+130.         else:
+131.             self.headers = Headers(headers)
+132. 
+133.         if content_type is None:
+134.             if mimetype is None and "content-type" not in self.headers:
+135.                 mimetype = self.default_mimetype
+136.             if mimetype is not None:
+137.                 mimetype = get_content_type(mimetype, self.default_charset)
+138.             content_type = mimetype
+139.         if content_type is not None:
+140.             self.headers["Content-Type"] = content_type
+141.         if status is None:
+142.             status = self.default_status
+143.         self.status = status
+144. 
+145.     def __repr__(self) -> str:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py**
+
+"def get_content_type" (/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/http.py)
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 34s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug**
+
+"def get_content_type" (/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug)
+
+```
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/utils.py:163:def get_content_type(mimetype: str, charset: str) -> str:
+```
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/utils.py.**
+
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/utils.py (lines 163-210)
+
+<details>
+<summary>48 lines</summary>
+
+```
+163. def get_content_type(mimetype: str, charset: str) -> str:
+164.     """Returns the full content type string with charset for a mimetype.
+165. 
+166.     If the mimetype represents text, the charset parameter will be
+167.     appended, otherwise the mimetype is returned unchanged.
+168. 
+169.     :param mimetype: The mimetype to be used as content type.
+170.     :param charset: The charset to be appended for text mimetypes.
+171.     :return: The content type.
+172. 
+173.     .. versionchanged:: 0.15
+174.         Any type that ends with ``+xml`` gets a charset, not just those
+175.         that start with ``application/``. Known text types such as
+176.         ``application/javascript`` are also given charsets.
+177.     """
+178.     if (
+179.         mimetype.startswith("text/")
+180.         or mimetype in _charset_mimetypes
+181.         or mimetype.endswith("+xml")
+182.     ):
+183.         mimetype += f"; charset={charset}"
+184. 
+185.     return mimetype
+186. 
+187. 
+188. def secure_filename(filename: str) -> str:
+189.     r"""Pass it a filename and it will return a secure version of it.  This
+190.     filename can then safely be stored on a regular file system and passed
+191.     to :func:`os.path.join`.  The filename returned is an ASCII only string
+192.     for maximum portability.
+193. 
+194.     On windows systems the function also makes sure that the file is not
+195.     named after one of the special device files.
+196. 
+197.     >>> secure_filename("My cool movie.mov")
+198.     'My_cool_movie.mov'
+199.     >>> secure_filename("../../../etc/passwd")
+200.     'etc_passwd'
+201.     >>> secure_filename('i contain cool \xfcml\xe4uts.txt')
+202.     'i_contain_cool_umlauts.txt'
+203. 
+204.     The function might return an empty filename.  It's your responsibility
+205.     to ensure that the filename is unique and that you abort or
+206.     generate a random filename if the function returned an empty one.
+207. 
+208.     .. versionadded:: 0.5
+209. 
+210.     :param filename: the filename to secure
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### 💬 Copilot
+
+Found the issue. The `default_charset` on line 102 of `sansio/response.py` is set to `"UTF-8"` (uppercase). It should be lowercase `"utf-8"` to match historical behavior. Let me fix it and run the tests.
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py.**
+
+/tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py
+
+```
+File /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo/src/werkzeug/sansio/response.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 52s</sub>
+
+### ✅ `bash`
+
+**Run tests to validate fix**
+
+$ docker exec bugbash-8a55b2c5 bash -c "cd /repo && python3 -m pytest tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs"
+
+<details>
+<summary>15 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: timeout-2.4.0, anyio-4.12.1
+collecting ... collected 6 items
+
+tests/test_wrappers.py::TestSetCookie::test_httponly PASSED
+tests/test_wrappers.py::TestSetCookie::test_samesite PASSED
+tests/test_wrappers.py::TestSetCookie::test_secure PASSED
+tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly PASSED
+tests/test_wrappers.py::test_base_response PASSED
+tests/test_wrappers.py::test_common_response_descriptors PASSED
+
+============================== 6 passed in 0.33s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### 💬 Copilot
+
+All 6 tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo && git diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/src/werkzeug/sansio/response.py b/src/werkzeug/sansio/response.py
+index b04c757..c24031b 100644
+--- a/src/werkzeug/sansio/response.py
++++ b/src/werkzeug/sansio/response.py
+@@ -99,7 +99,7 @@ class Response:
+     #: mimetype. Uses the official IANA charset name form.
+     #:
+     #: .. versionadded:: 3.2
+-    default_charset: str = "UTF-8"
++    default_charset: str = "utf-8"
+ 
+     #: Warn if a cookie header exceeds this size. The default, 4093, should be
+     #: safely `supported by most browsers <cookie_>`_. A cookie larger than
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### 💬 Copilot
+
+**Fix:** Changed `default_charset` from `"UTF-8"` to `"utf-8"` in `src/werkzeug/sansio/response.py`.
+
+This restores the historical lowercase `charset=utf-8` in Content-Type headers (e.g., `text/html; charset=utf-8`), fixing the regression where the charset was suddenly uppercase after upgrading werkzeug. All 6 tests pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

@@ -1,0 +1,65 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/werkzeug
+- Local repo: /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo  (read & edit files here)
+- Docker container: bugbash-8a55b2c5  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Content-Type charset suddenly uppercase after upgrading werkzeug
+
+Hi,
+
+I recently upgraded werkzeug to the latest version and my integration tests started failing. The issue is that the `charset` in the `Content-Type` response header changed from lowercase `utf-8` to uppercase `UTF-8`.
+
+Before upgrading:
+```
+Content-Type: text/html; charset=utf-8
+```
+
+After upgrading:
+```
+Content-Type: text/html; charset=UTF-8
+```
+
+I have a downstream service that does string matching on response headers and it's now breaking because it expects the lowercase version. I know technically charsets are supposed to be case-insensitive in HTTP, but this is a breaking change for anyone doing exact comparisons on the Content-Type header.
+
+This affects every single response my app sends — not just HTML, but also plain text and JSON responses. I create Response objects with `mimetype='text/html'` or `mimetype='application/json'` and the Content-Type header that gets generated always has the uppercase `UTF-8` now.
+
+I'm not sure what changed — maybe a dependency update or some kind of standards compliance fix? I didn't change any of my own code, just bumped the werkzeug version.
+
+Environment:
+- Python 3.12
+- werkzeug latest from pip
+- Ubuntu 22.04
+
+This is blocking our deployment because our API gateway validates Content-Type headers with exact string matching. Would it be possible to revert this change or at least make it configurable?
+
+## Setup (if needed)
+```bash
+docker exec bugbash-8a55b2c5 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-8a55b2c5 bash -c "cd /repo && python3 -m pytest tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-8a55b2c5 bash -c "cd /repo && python3 -m pytest tests/test_wrappers.py::TestSetCookie::test_httponly tests/test_wrappers.py::TestSetCookie::test_samesite tests/test_wrappers.py::TestSetCookie::test_secure tests/test_wrappers.py::TestSetCookie::test_secure_and_httponly tests/test_wrappers.py::test_base_response tests/test_wrappers.py::test_common_response_descriptors -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-werkzeug-configurable_charset-api_contract-94ae8a7a_claude-opus-4.6_v7iob0mp/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
