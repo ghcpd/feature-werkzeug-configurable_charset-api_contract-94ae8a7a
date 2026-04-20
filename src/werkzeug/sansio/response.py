@@ -99,7 +99,7 @@ class Response:
     #: mimetype. Uses the official IANA charset name form.
     #:
     #: .. versionadded:: 3.2
-    default_charset: str = "UTF-8"
+    default_charset: str = "utf-8"
 
     #: Warn if a cookie header exceeds this size. The default, 4093, should be
     #: safely `supported by most browsers <cookie_>`_. A cookie larger than
